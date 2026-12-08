@@ -3,14 +3,43 @@
 body { font-family: system-ui, sans-serif; }
 main { padding: 2rem; }
 
-/* TODO 1: .navbar — display flex, justify-content space-between, align-items center, padding 1rem 2rem, background #1a1a2e */
+/* Colors, sizes and the button look are ready. Your job is the layout of the bar. */
 
-/* TODO 2: .navbar__logo a — color white, text-decoration none, font-size 1.5rem, font-weight 700 */
+/* TODO 1: the logo, the links and the button stand in one row:
+   the logo at the left edge, the button at the right edge, the links between them.
+   All three are centered vertically inside the dark bar. */
+.navbar {
+  padding: 1rem 2rem;
+  background: #1a1a2e;
+}
 
-/* TODO 3: .navbar__links — display flex, gap 1.5rem */
+/* TODO 2: the logo link is not underlined. */
+.navbar__logo a {
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
 
-/* TODO 4: .navbar__links a — color rgba(255,255,255,0.8), text-decoration none, font-size 0.95rem, transition color 0.2s */
+/* TODO 3: the five links stand in one row with a gap between them. */
+.navbar__links {
+}
 
-/* TODO 5: .navbar__links a:hover — color white */
+/* TODO 4: the menu links are not underlined. */
+.navbar__links a {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
 
-/* TODO 6: .navbar__cta button — padding 0.5rem 1.5rem, background #0066cc, color white, border none, border-radius 6px, cursor pointer, font-size 0.95rem */
+/* TODO 5: on hover a menu link turns pure white. */
+
+.navbar__cta button {
+  padding: 0.5rem 1.5rem;
+  background: #0066cc;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+.navbar__cta button:hover { background: #0052a3; }
