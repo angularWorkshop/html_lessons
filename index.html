@@ -1,16 +1,13 @@
 <!DOCTYPE html>
-<!-- BUG 1: Missing lang attribute -->
 <html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Store</title>
   <style>
-    /* BUG 5: This removes the focus indicator — bad for keyboard users */
     *:focus {
       outline: none;
     }
-    /* BUG 6: Low contrast — light gray text on white background */
     .description {
       color: #ccc;
       background: #fff;
@@ -18,8 +15,19 @@
   </style>
 </head>
 <body>
-
-  <!-- BUG 7: No skip navigation link -->
+  <!--
+    TODO: accessibility audit. The page looks fine, but nine problems get in the way
+    of people who use a screen reader, a keyboard or a dim screen. Find and fix them:
+    - the screen reader does not know which language to read the page in;
+    - a blind visitor learns nothing about the product photos;
+    - "Add to Cart" cannot be reached with Tab or pressed with Enter;
+    - the newsletter field has no caption, only a hint that disappears;
+    - with the keyboard you cannot see which element is focused;
+    - product descriptions are pale gray on white and hard to read;
+    - a keyboard user has to tab through the whole menu to reach the products;
+    - one link says only "click here";
+    - the headings jump from the page title straight to the fourth level.
+  -->
 
   <header>
     <h1>My Online Store</h1>
@@ -33,15 +41,12 @@
   </header>
 
   <main>
-    <!-- BUG 9: Skips from h1 to h4 — bad heading hierarchy -->
     <h4>Featured Products</h4>
 
     <div class="product">
-      <!-- BUG 2: Image has no alt attribute -->
       <img src="https://picsum.photos/seed/product1/300/200">
       <p class="description">A wonderful product that you will love. High quality and affordable.</p>
 
-      <!-- BUG 3: div with onclick instead of a real button -->
       <div onclick="addToCart(1)" style="cursor: pointer; padding: 10px; background: blue; color: white;">
         Add to Cart
       </div>
@@ -51,13 +56,11 @@
       <img src="https://picsum.photos/seed/product2/300/200">
       <p class="description">Another great product for your everyday needs.</p>
 
-      <!-- BUG 8: Non-descriptive link text -->
       <p>To learn more about this product, <a href="/product/2">click here</a>.</p>
     </div>
 
     <h4>Newsletter Signup</h4>
 
-    <!-- BUG 4: Input without a label -->
     <form action="/subscribe" method="post">
       <input type="email" name="email" placeholder="Enter your email">
       <button type="submit">Subscribe</button>

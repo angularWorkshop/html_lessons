@@ -1,23 +1,22 @@
 # Exercise: Accessibility Audit
 
 ## Goal
-Find and fix 8+ accessibility errors in a web page.
+The store page in `index.html` looks fine, but it has nine accessibility problems. Find and fix them.
 
 ## Instructions
-1. Open `index.html`
-2. The page has intentional accessibility problems
-3. Find each issue (marked with comments) and fix it
+1. Open `index.html` and read the TODO comment: it lists the symptoms, not the lines.
+2. Fix each problem in `index.html` (styles are in the `<style>` tag in `<head>`).
 
-## Errors to find and fix
-1. Missing `lang` attribute on `<html>`
-2. Image without `alt` text
-3. `<div onclick>` used instead of `<button>`
-4. Form input without `<label>`
-5. `outline: none` removing focus indicator
-6. Low contrast text (light gray on white)
-7. Missing skip navigation link
-8. Non-descriptive link text ("click here")
-9. Missing heading hierarchy (h1 jumps to h4)
+## Checklist
+- [ ] `lang` on `<html>`
+- [ ] A different, meaningful `alt` on every product image
+- [ ] "Add to Cart" is a `<button>`, no `div` with `onclick`
+- [ ] The email field has a `<label for>` with text
+- [ ] No `:focus` rule hides the outline, and one draws it
+- [ ] `.description` text has a contrast of at least 4.5:1 with its background
+- [ ] The first link on the page skips to `<main>` by its `id`, outside the header
+- [ ] Headings do not skip levels: `<h1>`, then `<h2>` sections in `<main>`
+- [ ] No "click here": every link text says where it leads
 
 ## Validation
-Use a screen reader or browser accessibility tools to verify fixes.
+Everything runs in StackBlitz: the page is in the preview, and the checks rerun every time you save a file.
