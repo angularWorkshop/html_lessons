@@ -116,7 +116,7 @@ body {
 
 /* Theme Toggle */
 .theme-toggle { cursor: pointer; display: flex; align-items: center; gap: 0.5rem; }
-.theme-toggle__input { display: none; }
+.theme-toggle__input { position: absolute; opacity: 0; }
 .theme-toggle__label {
   padding: 0.375rem 0.75rem;
   background: var(--color-bg);
