@@ -1,10 +1,11 @@
-# Exercise: Inline-Block Badge Gallery
+# Exercise: Inline-block Gallery
 
 ## Goal
-Create a badge gallery using `display: inline-block` with proper spacing.
+Twelve skill badges are `<span>` elements with ready colors. Make them sit in centered rows as pills in `styles.css`.
 
-## Checklist
-- [ ] 12 badge spans displayed as inline-block
-- [ ] Padding, border-radius on each badge
-- [ ] `font-size: 0` trick on parent to remove inline-block gaps
-- [ ] Restore font-size on badges
+## Instructions
+1. `.badge-container`: `font-size: 0`, `text-align: center`, `max-width: 600px`, `margin: 0 auto`.
+2. `.badge`: `display: inline-block`, `font-size: 1rem`, `padding: 0.5rem 1rem`, `margin: 0.25rem`, `border-radius: 20px`.
+
+## Validation
+Everything runs in StackBlitz: the page is in the preview, and the checks rerun every time you save a file.

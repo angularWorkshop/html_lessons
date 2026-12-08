@@ -1,14 +1,41 @@
 /* === Inline-Block Badge Gallery Exercise === */
+
+/*
+  Colors are already done. Your part is how the badges sit:
+  their box, the gaps between them and the container around them.
+*/
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: system-ui, sans-serif; padding: 2rem; background: #f0f0f0; }
 h1 { text-align: center; margin-bottom: 2rem; }
 
-/* TODO 1: .badge-container — font-size 0 (to remove inline-block whitespace gaps), text-align center, max-width 600px, margin 0 auto */
+.badge-container {
+  /* TODO 1: the badges are centered in a column at most 600px wide,
+     and the column itself is centered on the page.
+     The spaces between the <span> tags in index.html must not add
+     extra gaps between the badges: the container text is zero size. */
+}
 
-/* TODO 2: .badge — display inline-block, font-size 1rem (restore from parent 0), padding 0.5rem 1rem, margin 0.25rem, border-radius 20px, background #333, color white, font-weight 600 */
+.badge {
+  background: #333;
+  color: white;
+  font-weight: 600;
+  /* TODO 2: a badge stays in the line with the others, but takes
+     padding and margin like a block: 0.5rem above and below the text,
+     1rem on the sides, 0.25rem of space around the badge,
+     pill-shaped corners rounded by 20px.
+     Its text is back to the normal size (1rem), although the container's is zero. */
+}
 
-/* TODO 3: Add different background colors for each badge modifier:
-   .badge--html: #e34f26, .badge--css: #1572b6, .badge--js: #f7df1e (color #333),
-   .badge--react: #61dafb (color #333), .badge--vue: #42b883, .badge--node: #339933,
-   .badge--python: #3776ab, .badge--git: #f05032, .badge--docker: #2496ed,
-   .badge--aws: #ff9900 (color #333), .badge--figma: #f24e1e, .badge--ts: #3178c6 */
+.badge--html { background: #e34f26; }
+.badge--css { background: #1572b6; }
+.badge--js { background: #f7df1e; color: #333; }
+.badge--react { background: #61dafb; color: #333; }
+.badge--vue { background: #42b883; }
+.badge--node { background: #339933; }
+.badge--python { background: #3776ab; }
+.badge--git { background: #f05032; }
+.badge--docker { background: #2496ed; }
+.badge--aws { background: #ff9900; color: #333; }
+.badge--figma { background: #f24e1e; }
+.badge--ts { background: #3178c6; }
