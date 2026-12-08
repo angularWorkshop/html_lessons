@@ -1,14 +1,15 @@
 /* === BEM Refactor Exercise === */
-/* This CSS uses messy, non-BEM naming. Refactor all class names to BEM. */
-/* Also update the HTML class names to match! */
+/* The page looks right, but the class names are a mess: long nested selectors and names
+   that glue the look into the name (btn-primary-lg). Rename the classes in index.html and here
+   so that the page looks exactly the same. */
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: system-ui, sans-serif; }
 
-/* TODO: Refactor .page to use BEM. Currently uses deeply nested selectors. */
 .page { display: flex; min-height: 100vh; }
 
-/* MESSY: nested selectors, unclear naming */
+/* TODO 1: sidebar block. Every part of it gets its own block__element class,
+   the current item gets a modifier instead of .active. */
 .sidebar { width: 250px; background: #1a1a2e; color: white; padding: 1.5rem; }
 .sidebar .sidebar-title { font-size: 1.1rem; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 0.5rem; }
 .sidebar .sidebar-nav { list-style: none; }
@@ -18,19 +19,21 @@ body { font-family: system-ui, sans-serif; }
 
 .content { flex: 1; padding: 2rem; display: flex; gap: 1.5rem; }
 
-/* MESSY: card styles with non-BEM naming */
+/* TODO 2: card block. The title and text become elements of the card,
+   the featured card is a modifier of the card. */
 .card { flex: 1; padding: 1.5rem; background: white; border: 1px solid #ddd; border-radius: 12px; }
 .card.featured { border-color: #0066cc; background: #f0f7ff; }
 .card .card-title { font-size: 1.25rem; margin-bottom: 0.75rem; }
 .card.featured .card-title { color: #0066cc; }
 .card .card-text { color: #666; line-height: 1.5; margin-bottom: 1rem; }
 
-/* MESSY: button naming */
+/* TODO 3: one btn block. What all buttons share goes into the block,
+   color and size go into separate modifiers that can be combined. */
 .btn-primary-lg { padding: 0.75rem 1.5rem; background: #0066cc; color: white; border: none; border-radius: 8px; font-size: 1rem; cursor: pointer; }
 .btn-secondary-sm { padding: 0.5rem 1rem; background: #e0e0e0; color: #333; border: none; border-radius: 6px; font-size: 0.875rem; cursor: pointer; }
 
-/* TODO: Refactor ALL the above to proper BEM:
-   sidebar → .sidebar, .sidebar__title, .sidebar__nav, .sidebar__item, .sidebar__item--active, .sidebar__link
-   card → .card, .card--featured, .card__title, .card__text
-   btn → .btn, .btn--primary, .btn--secondary, .btn--lg, .btn--sm
-   Remove all nesting — use flat, single-class selectors */
+/* New class names:
+   sidebar: .sidebar, .sidebar__title, .sidebar__nav, .sidebar__item, .sidebar__item--active, .sidebar__link
+   card:    .card, .card--featured, .card__title, .card__text
+   button:  .btn, .btn--primary, .btn--secondary, .btn--lg, .btn--sm
+   A selector is one class; only a modifier may stand in front of an element class. */
