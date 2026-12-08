@@ -1,10 +1,12 @@
 # Exercise: Hover Effects with Transforms
 
 ## Goal
-Add hover effects using CSS transforms and transitions.
+Make the buttons, cards and icons react to the mouse in `styles.css` with `transform` and `transition`.
 
 ## Checklist
-- [ ] Button: `translateY(-3px)` + box-shadow on hover
-- [ ] Card: `scale(1.03)` on hover
-- [ ] Icon: `rotate(15deg)` on hover
-- [ ] All use `transform` property with 200-300ms transitions
+- [ ] `.btn:hover`: `transform: translateY(<negative>)` and a `box-shadow`; `.btn:active`: back to `translateY(0)` or `none`
+- [ ] `.card:hover`: `transform: scale(<more than 1, up to 1.1>)`
+- [ ] `.icon:hover`: `transform` with `rotate(<not 0>deg)` and `scale(...)`; `.icon` is `display: inline-block`
+- [ ] `.btn`, `.card`, `.icon` base rules: `transition` on `transform` (or `all`) with a duration above zero
+
+Everything runs in StackBlitz: the page is in the preview, and the checks rerun every time you save a file.

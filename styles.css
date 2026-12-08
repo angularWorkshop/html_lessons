@@ -5,19 +5,19 @@ h1 { margin-bottom: 2rem; }
 h2 { margin-bottom: 1rem; }
 .demo { margin-bottom: 3rem; }
 .cards { display: flex; gap: 1.5rem; }
+.icons { display: flex; gap: 1rem; }
 
-/* TODO 1: .btn — padding 0.75rem 2rem, border none, border-radius 8px, font-size 1rem, cursor pointer, transition transform 0.2s, box-shadow 0.2s */
+/* The look is ready. Nothing reacts to the mouse yet. */
 
-/* TODO 2: .btn--primary — background #0066cc, color white */
-/* TODO 3: .btn--secondary — background #e0e0e0, color #333 */
+/* TODO 1: on hover a button lifts up a few pixels and gets a shadow under it;
+   while it is pressed it goes back down. The movement is smooth, not a jump. */
+.btn { padding: 0.75rem 2rem; border: none; border-radius: 8px; font-size: 1rem; cursor: pointer; }
+.btn--primary { background: #0066cc; color: white; }
+.btn--secondary { background: #e0e0e0; color: #333; }
 
-/* TODO 4: .btn:hover — transform translateY(-3px), box-shadow 0 4px 12px rgba(0,0,0,0.2) */
-/* TODO 5: .btn:active — transform translateY(0), box-shadow none */
+/* TODO 2: on hover a card grows a little (by a few percent) and its shadow gets deeper, smoothly. */
+.card { flex: 1; padding: 1.5rem; background: white; border: 1px solid #ddd; border-radius: 12px; cursor: pointer; }
 
-/* TODO 6: .card — flex 1, padding 1.5rem, background white, border 1px solid #ddd, border-radius 12px, transition transform 0.3s, box-shadow 0.3s, cursor pointer */
-
-/* TODO 7: .card:hover — transform scale(1.03), box-shadow 0 8px 24px rgba(0,0,0,0.12) */
-
-/* TODO 8: .icon — font-size 2.5rem, display inline-block, cursor pointer, transition transform 0.2s */
-
-/* TODO 9: .icon:hover — transform rotate(15deg) scale(1.2), color #e74c3c */
+/* TODO 3: on hover an icon turns a bit, grows and changes color, smoothly.
+   Remember: transform does not work on an inline element, and a span is inline. */
+.icon { font-size: 2.5rem; cursor: pointer; }
