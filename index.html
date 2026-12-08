@@ -8,34 +8,31 @@
 <body>
   <h1>Customer Survey</h1>
 
-  <!-- TODO 1: Add a <progress> element showing survey is 50% complete
-       value="50" max="100", with label "Survey progress: 50%" -->
+  <!-- TODO 1: a bar that shows the survey is half done, captioned "Survey progress: 50%". -->
 
   <form action="/survey" method="post">
 
-    <!-- TODO 2: Create a <fieldset> with <legend>How did you hear about us?</legend>
-         Add radio buttons (name="source"):
-         - Search Engine (value="search")
-         - Social Media (value="social")
-         - Friend Referral (value="friend")
-         - Advertisement (value="ad")
-         Each radio needs an id and a <label for="..."> -->
+    <!--
+      TODO 2: a group "How did you hear about us?" where only one answer can be picked:
+      Search Engine, Social Media, Friend Referral, Advertisement.
+    -->
 
-    <!-- TODO 3: Create a <fieldset> with <legend>Which products interest you? (select all)</legend>
-         Add checkboxes (name="products"):
-         - Electronics (value="electronics")
-         - Clothing (value="clothing")
-         - Books (value="books")
-         - Home & Garden (value="home")
-         Each checkbox needs an id and a <label for="..."> -->
+    <!--
+      TODO 3: a group "Which products interest you? (select all)" where any number can be ticked:
+      Electronics, Clothing, Books, Home & Garden.
+    -->
 
-    <!-- TODO 4: Add a text input with a <datalist> for "Favorite brand"
-         <input type="text" id="brand" name="brand" list="brands">
-         <datalist id="brands"> with options: Apple, Samsung, Sony, Nike, Adidas -->
+    <!--
+      TODO 4: a "Favorite brand" text field that suggests while typing:
+      Apple, Samsung, Sony, Nike, Adidas. Any other brand can still be typed.
+    -->
 
-    <!-- TODO 5: Add a <meter> element for satisfaction score
-         <label for="satisfaction">Current satisfaction score:</label>
-         <meter id="satisfaction" value="7" min="0" max="10" low="3" high="7" optimum="9">7 out of 10</meter> -->
+    <!--
+      TODO 5: "Current satisfaction score": a gauge showing 7 on a scale from 0 to 10,
+      with the text "7 out of 10" for browsers that cannot draw it.
+    -->
+
+    <!-- Every answer and field needs a caption that is tied to it. -->
 
     <button type="submit">Submit Survey</button>
 
