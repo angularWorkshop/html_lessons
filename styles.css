@@ -3,16 +3,17 @@
 body { font-family: system-ui, sans-serif; padding: 2rem; background: #f5f5f5; }
 h1 { text-align: center; margin-bottom: 2rem; }
 
-/* TODO 1: .cards — display grid, gap 1.5rem, max-width 1100px, margin 0 auto */
+/* TODO 1: the cards form a grid with a gap: one column on a phone,
+   two equal columns from a 768px wide screen, three from 1024px. Mobile-first. */
+.cards { max-width: 1100px; margin: 0 auto; }
 
-/* TODO 2: .card — background white, border-radius 12px, overflow hidden, box-shadow 0 2px 8px rgba(0,0,0,0.1) */
+.card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
 
-/* TODO 3: .card img — width 100%, max-width 100%, aspect-ratio 3/2, object-fit cover, display block */
+/* TODO 2: every photo is exactly as wide as its card and never wider,
+   keeps a 3:2 frame on any screen, is cropped to that frame instead of being squashed,
+   and leaves no thin gap under itself. */
+.card img { }
 
-/* TODO 4: .card__body — padding 1.25rem */
-/* TODO 5: .card__body h2 — margin-bottom 0.5rem */
-/* TODO 6: .card__body p — color #666, line-height 1.5 */
-
-/* TODO 7: @media (min-width: 768px) — .cards grid-template-columns repeat(2, 1fr) */
-
-/* TODO 8: @media (min-width: 1024px) — .cards grid-template-columns repeat(3, 1fr) */
+.card__body { padding: 1.25rem; }
+.card__body h2 { margin-bottom: 0.5rem; }
+.card__body p { color: #666; line-height: 1.5; }
