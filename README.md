@@ -1,20 +1,21 @@
 # Exercise: Business Card
 
 ## Goal
-Convert unstructured plain text into a properly marked-up HTML business card.
+Turn the raw text in `<body>` into a business card marked up with HTML tags.
 
 ## Instructions
-1. Open `index.html`
-2. The body contains raw text for a business card — name, title, contacts
-3. Wrap each piece of information in the correct semantic HTML tag
+1. Open `index.html` and read the TODO comment.
+2. The name `Anna Smith` becomes the only `<h1>`.
+3. The job title and the company are separate `<p>` paragraphs, each with `<strong>` inside.
+4. An `<hr>` goes between the person and the contacts.
+5. The email is a `mailto:` link, the phone is a `tel:` link with digits only (`+` allowed). Each contact and the city sit in their own `<p>`.
 
 ## Checklist
-- [ ] Name in `<h1>`
-- [ ] Job title in `<p>` with `<strong>` emphasis
-- [ ] `<hr>` separator between info and contacts
-- [ ] Email as `<a href="mailto:...">`
-- [ ] Phone as `<a href="tel:...">`
-- [ ] Company name wrapped in `<strong>`
+- [ ] `<h1>` with the name
+- [ ] `<strong>` inside `<p>` for the job title and the company
+- [ ] `<hr>` between the name and the contacts
+- [ ] `mailto:` and `tel:` links
+- [ ] No loose text left in `<body>`
 
 ## Validation
-Links should be clickable in the browser. The card should have clear visual structure.
+Everything runs in StackBlitz: the page is in the preview, and the checks rerun every time you save a file.
