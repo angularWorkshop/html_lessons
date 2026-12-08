@@ -13,29 +13,51 @@ describe('Exercise 5.2 — Navigation Menu', () => {
     doc = document;
   });
 
-  it('has a nav element', () => {
-    expect(doc.querySelector('nav')).not.toBeNull();
+  const text = (el) => (el?.textContent ?? '').replace(/\s+/g, ' ').trim();
+  const kids = (el, tag) => [...(el?.children ?? [])].filter((c) => c.tagName === tag);
+  const items = () => kids(kids(doc.body.querySelector('nav'), 'UL')[0], 'LI');
+  const links = () => items().map((li) => kids(li, 'A')[0]).filter(Boolean);
+
+  it('builds the menu as nav > ul > li > a with five links in order', () => {
+    expect(links().map(text)).toEqual(['Home', 'About', 'Projects', 'Blog', 'Contact']);
   });
 
-  it('nav contains a ul', () => {
-    expect(doc.querySelector('nav ul')).not.toBeNull();
+  it('keeps exactly one link and no loose text in every li', () => {
+    const lis = items();
+    expect(lis.length).toBe(5);
+    for (const li of lis) {
+      expect(li.querySelectorAll('a').length, text(li)).toBe(1);
+      expect(text(li)).toBe(text(li.querySelector('a')));
+    }
   });
 
-  it('has at least 5 list items', () => {
-    expect(doc.querySelectorAll('nav li').length).toBeGreaterThanOrEqual(5);
+  it('gives every link its own page address in href', () => {
+    const hrefs = links().map((a) => (a.getAttribute('href') ?? '').trim());
+    expect(hrefs.length).toBe(5);
+    for (const href of hrefs) expect(href).toMatch(/^[^#\s]\S*$/);
+    expect(new Set(hrefs).size).toBe(5);
   });
 
-  it('has links inside list items', () => {
-    expect(doc.querySelectorAll('nav li a').length).toBeGreaterThanOrEqual(4);
+  it('marks exactly one element on the page with aria-current="page"', () => {
+    expect(doc.querySelectorAll('[aria-current="page"]').length).toBe(1);
   });
 
-  it('has aria-current on current page', () => {
+  it('marks the Home link as the current page', () => {
     const current = doc.querySelector('[aria-current="page"]');
-    expect(current).not.toBeNull();
+    expect(current?.tagName).toBe('A');
+    expect(text(current)).toBe('Home');
   });
 
-  it('nav has aria-label', () => {
-    const nav = doc.querySelector('nav');
-    expect(nav.getAttribute('aria-label')).toBeTruthy();
+  it('names the menu for screen readers with aria-label', () => {
+    const nav = doc.body.querySelector('nav');
+    expect(nav).not.toBeNull();
+    expect((nav.getAttribute('aria-label') ?? '').trim().length).toBeGreaterThan(0);
+  });
+
+  it('replaces the plain div with nav placed before main', () => {
+    expect(doc.body.querySelectorAll('div').length).toBe(0);
+    expect(doc.body.querySelector('nav')?.nextElementSibling?.tagName).toBe('MAIN');
+    const loose = [...doc.body.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim());
+    expect(loose.map((n) => n.textContent.trim())).toEqual([]);
   });
 });
