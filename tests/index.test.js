@@ -57,9 +57,9 @@ describe('Responsive navigation: desktop, 1200px wide', () => {
 describe('Responsive navigation: mobile-first breakpoints', () => {
   it('has min-width media queries at 768px and 1024px and none with max-width', () => {
     loadPage(1200);
-    const conditions = mediaRules().map((r) => r.conditionText.replace(/\s+/g, ''));
-    expect(conditions).toContain('(min-width:768px)');
-    expect(conditions).toContain('(min-width:1024px)');
+    const conditions = mediaRules().map((r) => r.conditionText.replace(/\s+/g, '').replace(':', ': '));
+    expect(conditions).toContain('(min-width: 768px)');
+    expect(conditions).toContain('(min-width: 1024px)');
     expect(conditions.some((c) => c.includes('max-width'))).toBe(false);
   });
 
