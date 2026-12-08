@@ -1,21 +1,32 @@
 /* === Holy Grail Layout Exercise === */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-/* TODO 1: body — display flex, flex-direction column, min-height 100vh, font-family system-ui */
+/* Colors, paddings and borders are ready. Your job is the layout of the page. */
 
-/* TODO 2: .header — background #1a1a2e, color white, padding 1rem 2rem */
+/* TODO 1: the header, the middle part and the footer stand one under another,
+   and the page is never shorter than the browser window. */
+body {
+  font-family: system-ui, sans-serif;
+}
 
-/* TODO 3: .middle — display flex, flex 1 */
+.header { background: #1a1a2e; color: white; padding: 1rem 2rem; }
 
-/* TODO 4: .sidebar — flex 0 0 200px, padding 1.5rem, background #f0f0f0 */
+/* TODO 2: the middle part takes all the height the header and the footer
+   leave free, so the footer stays at the bottom of the window.
+   Inside it, the left sidebar, the content and the right sidebar stand in a row. */
+.middle {
+}
 
-/* TODO 5: .sidebar--left — border-right 1px solid #ddd */
+/* TODO 3: each sidebar is exactly 200px wide: it does not grow
+   and does not shrink. */
+.sidebar { padding: 1.5rem; background: #f0f0f0; }
+.sidebar--left { border-right: 1px solid #ddd; }
+.sidebar--right { border-left: 1px solid #ddd; }
 
-/* TODO 6: .sidebar--right — border-left 1px solid #ddd */
+/* TODO 4: the content takes all the width between the two sidebars. */
+.content { padding: 2rem; }
 
-/* TODO 7: .content — flex 1, padding 2rem */
-
-/* TODO 8: .footer — background #1a1a2e, color white, padding 1rem 2rem, text-align center */
+.footer { background: #1a1a2e; color: white; padding: 1rem 2rem; text-align: center; }
 
 .sidebar h2 { font-size: 1.1rem; margin-bottom: 1rem; }
 .sidebar ul { list-style: none; }
