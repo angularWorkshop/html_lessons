@@ -13,32 +13,47 @@ describe('Exercise 1.2 — Meta Tags and SEO', () => {
     doc = document;
   });
 
-  it('has meta description', () => {
-    const meta = doc.querySelector('meta[name="description"]');
-    expect(meta).not.toBeNull();
-    expect(meta.getAttribute('content').length).toBeGreaterThan(10);
+  const content = (selector) => (doc.head.querySelector(selector)?.getAttribute('content') ?? '').trim();
+
+  it('describes the page for search results in more than 10 characters', () => {
+    expect(doc.head.querySelector('meta[name="description"]')).not.toBeNull();
+    expect(content('meta[name="description"]').length).toBeGreaterThan(10);
   });
 
-  it('has og:title', () => {
-    expect(doc.querySelector('meta[property="og:title"]')).not.toBeNull();
+  it('gives the share card a title', () => {
+    expect(doc.head.querySelector('meta[property="og:title"]')).not.toBeNull();
+    expect(content('meta[property="og:title"]').length).toBeGreaterThan(0);
   });
 
-  it('has og:description', () => {
-    expect(doc.querySelector('meta[property="og:description"]')).not.toBeNull();
+  it('gives the share card a description', () => {
+    expect(doc.head.querySelector('meta[property="og:description"]')).not.toBeNull();
+    expect(content('meta[property="og:description"]').length).toBeGreaterThan(0);
   });
 
-  it('has og:image with absolute URL', () => {
-    const meta = doc.querySelector('meta[property="og:image"]');
-    expect(meta).not.toBeNull();
-    expect(meta.getAttribute('content')).toMatch(/^https?:\/\//);
+  it('points the share card to an image by a full address', () => {
+    expect(content('meta[property="og:image"]')).toMatch(/^https?:\/\/\S+/);
   });
 
-  it('has favicon link', () => {
-    const link = doc.querySelector('link[rel="icon"], link[rel="shortcut icon"]');
+  it('gives the share card the full page address', () => {
+    expect(content('meta[property="og:url"]')).toMatch(/^https?:\/\/\S+/);
+  });
+
+  it('marks the share card as a website', () => {
+    expect(content('meta[property="og:type"]')).toBe('website');
+  });
+
+  it('links a tab icon with an address', () => {
+    const link = doc.head.querySelector('link[rel="icon"]');
     expect(link).not.toBeNull();
+    expect((link.getAttribute('href') ?? '').trim().length).toBeGreaterThan(0);
   });
 
-  it('has theme-color', () => {
-    expect(doc.querySelector('meta[name="theme-color"]')).not.toBeNull();
+  it('sets the browser theme color', () => {
+    expect(content('meta[name="theme-color"]')).toMatch(/^(#[0-9a-f]{3,8}|(rgb|hsl)a?\(.+\)|[a-z]+)$/i);
+  });
+
+  it('keeps all new tags in head, none in body', () => {
+    expect(doc.head.querySelectorAll('meta[property^="og:"]').length).toBeGreaterThanOrEqual(5);
+    expect(doc.body.querySelectorAll('meta, link').length).toBe(0);
   });
 });
