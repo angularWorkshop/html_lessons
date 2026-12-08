@@ -2,7 +2,8 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: system-ui, sans-serif; }
 
-/* TODO 1: html — scroll-behavior smooth */
+/* TODO 1: a click on a menu link jumps to its section instantly.
+   Make the whole page scroll there smoothly instead. */
 
 .nav { position: sticky; top: 0; background: #1a1a2e; padding: 1rem 2rem; display: flex; gap: 1.5rem; z-index: 100; }
 .nav a { color: white; text-decoration: none; }
@@ -13,16 +14,28 @@ body { font-family: system-ui, sans-serif; }
 #gallery, #cards { padding: 3rem 2rem; }
 h2 { margin-bottom: 1.5rem; }
 
-/* TODO 2: .gallery — display flex, overflow-x auto, scroll-snap-type x mandatory, gap 1rem, padding-bottom 1rem */
-
-/* TODO 3: .gallery__slide — flex 0 0 100%, scroll-snap-align start, min-height 300px, display flex, align-items center, justify-content center, color white, font-size 2rem, border-radius 12px */
+/* TODO 2: the slides stand one under another. Put them in one row that scrolls sideways,
+   one slide fills the whole width, and after a swipe the gallery always stops
+   with a slide exactly at its left edge, never halfway between two slides. */
+.gallery { gap: 1rem; padding-bottom: 1rem; }
+.gallery__slide {
+  min-height: 300px;
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 2rem; border-radius: 12px;
+}
 
 .card-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
 
-/* TODO 4: .card — background white, border 1px solid #ddd, border-radius 12px, overflow hidden, padding 1.5rem */
+/* TODO 3: inside this rule, with nesting, style the parts of a card:
+   the photo fills the card width and keeps a 2:1 shape without stretching,
+   the heading has a gap under it, the text is gray with comfortable line spacing. */
+.card {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  overflow: hidden;
+  padding: 1.5rem;
+}
 
-/* TODO 5: .card:has(img) — padding-top 0 (since image is at top with no padding) */
-
-/* TODO 6: .card img — width 100%, aspect-ratio 2/1, object-fit cover, margin -1.5rem -1.5rem 1rem -1.5rem (nah, just use margin-bottom 1rem if no padding top), display block, border-radius 12px 12px 0 0 */
-
-/* TODO 7: Using CSS nesting — style .card with nested h3, p, img rules */
+/* TODO 4: a card that contains a photo has no top padding, so the photo touches the top edge.
+   The cards without a photo keep their padding. Do it without new classes in index.html. */
