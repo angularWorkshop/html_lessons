@@ -1,74 +1,92 @@
 /* === Cascade & Specificity Conflicts — Solution === */
 
-/* CONFLICT 1: h1.title gets RED
-   h1           → 0-0-1
-   .title       → 0-1-0  ← WINS (class beats tag)
-   header h1    → 0-0-2 */
+/* CONFLICT 1: Which color does h1.title get?
+   h1        → 0-0-1
+   .title    → 0-1-0  ← WINS (a class beats any number of tags)
+   header h1 → 0-0-2 */
 h1 { color: blue; }
-.title { color: red; /* 0-1-0 — WINS */ }
+.title { color: red; }
 header h1 { color: green; }
+/* ANSWER 1: red 0-1-0 */
 
-/* CONFLICT 2: #main-subtitle gets TEAL
-   .subtitle     → 0-1-0
-   h2.subtitle   → 0-1-1
-   #main-subtitle → 1-0-0  ← WINS (ID beats class+tag) */
+
+/* CONFLICT 2: Which color does #main-subtitle get?
+   .subtitle      → 0-1-0
+   h2.subtitle    → 0-1-1
+   #main-subtitle → 1-0-0  ← WINS (an id beats classes and tags) */
 .subtitle { color: orange; }
 h2.subtitle { color: purple; }
-#main-subtitle { color: teal; /* 1-0-0 — WINS */ }
+#main-subtitle { color: teal; }
+/* ANSWER 2: teal 1-0-0 */
 
-/* CONFLICT 3: p.intro.text gets DARKGREEN
-   .intro       → 0-1-0
-   .text        → 0-1-0
-   .intro.text  → 0-2-0  ← WINS (two classes beat one) */
+
+/* CONFLICT 3: Which color does p.intro.text get?
+   .intro      → 0-1-0
+   .text       → 0-1-0
+   .intro.text → 0-2-0  (two classes beat one, but it is not the last word)
+   .content .intro from conflict 4 also matches this paragraph:
+   0-2-0 as well and later in source order  ← WINS */
 .intro { color: crimson; }
 .text { color: navy; }
-.intro.text { color: darkgreen; /* 0-2-0 — WINS */ }
+.intro.text { color: darkgreen; }
+/* ANSWER 3: violet 0-2-0 */
 
-/* CONFLICT 4: p#special.intro gets BROWN
-   #special        → 1-0-0  ← WINS (ID always beats classes)
+
+/* CONFLICT 4: Which color does p#special.intro get?
+   #special        → 1-0-0  ← WINS (one id beats any number of classes)
    .content .intro → 0-2-0 */
-#special { color: brown; /* 1-0-0 — WINS */ }
+#special { color: brown; }
 .content .intro { color: violet; }
+/* ANSWER 4: brown 1-0-0 */
 
-/* CONFLICT 5: .text.highlight gets DODGERBLUE
-   .highlight       → 0-1-0
-   .sidebar .text   → 0-2-0
-   .text.highlight  → 0-2-0  ← WINS (same specificity, later in source) */
+
+/* CONFLICT 5: Which color does .text.highlight get?
+   .highlight      → 0-1-0
+   .sidebar .text  → 0-2-0
+   .text.highlight → 0-2-0  ← WINS (same specificity, later in source order) */
 .highlight { color: tomato; }
 .sidebar .text { color: slategray; }
-.text.highlight { color: dodgerblue; /* 0-2-0 — WINS (later in source) */ }
+.text.highlight { color: dodgerblue; }
+/* ANSWER 5: dodgerblue 0-2-0 */
 
-/* CONFLICT 6: Inline style GREEN wins
-   #article p → 1-0-1 — loses to inline
-   Inline styles have specificity 1-0-0-0 (inline layer beats everything except !important) */
+
+/* CONFLICT 6: Which color does the paragraph with style="color: green;" get?
+   #article p → 1-0-1, but an inline style beats any selector */
 #article p { color: magenta; }
+/* ANSWER 6: green inline */
 
-/* CONFLICT 7: !important GRAY wins
-   .site-footer .text → 0-2-0 + !important  ← WINS
+
+/* CONFLICT 7: Which color does the footer paragraph get?
+   .site-footer .text → 0-2-0 with !important  ← WINS
    #footer .text      → 1-1-0
-   !important overrides normal cascade regardless of specificity */
-.site-footer .text { color: gray !important; /* WINS — !important */ }
+   !important beats normal declarations whatever their specificity */
+.site-footer .text { color: gray !important; }
 #footer .text { color: gold; }
+/* ANSWER 7: gray important */
 
-/* CONFLICT 8: Source order — DARKBLUE wins
-   Both .content h2 → 0-1-1
-   Same specificity → last rule in source order wins */
+
+/* CONFLICT 8: Which color does the sidebar heading ("Sidebar Heading") get?
+   Both .content h2 → 0-1-1. Same specificity → the later rule in source order wins */
 .content h2 { color: darkred; }
-.content h2 { color: darkblue; /* WINS — later in source */ }
+.content h2 { color: darkblue; }
+/* ANSWER 8: darkblue 0-1-1 */
 
-/* CONFLICT 9: Inheritance vs direct — .text rule (NAVY) wins
-   .content sets color: olive — inherited by children
-   .text sets color: navy — directly applied to the element
-   Direct rules ALWAYS beat inherited values */
+
+/* CONFLICT 9: Which color does "Regular sidebar text" get?
+   .content gives olive to the section; the paragraph could only inherit it.
+   Rules aimed at the paragraph itself always beat an inherited value:
+   .text → 0-1-0, .sidebar .text → 0-2-0  ← WINS */
 .content { color: olive; }
+/* ANSWER 9: slategray 0-2-0 */
 
-/* CONFLICT 10: Universal vs tag
-   *    → 0-0-0 (direct on every element)
-   body → 0-0-1 (direct on body only, inherited for children)
-   For nested elements: * (0-0-0, direct) beats body (inherited).
-   But any class/tag selector beats * */
+
+/* CONFLICT 10: Which color does <main> get?
+   *    → 0-0-0, but it targets main directly  ← WINS
+   body → 0-0-1, main could only inherit it, and inheritance loses to any direct rule */
 * { color: black; }
 body { color: #333; }
+/* ANSWER 10: black 0-0-0 */
+
 
 /* Base layout */
 * { margin: 0; padding: 0; box-sizing: border-box; }

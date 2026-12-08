@@ -1,7 +1,7 @@
 # Solution: Cascade & Specificity Conflicts
 
 ## Completed
-All 10 cascade conflicts analyzed with specificity calculations.
+Every conflict has an `ANSWER N: <color> <a-b-c | inline | important>` line that matches the computed color. Conflict 9 now asks about "Regular sidebar text" (slategray, 0-2-0), conflict 10 about `main` (black, 0-0-0).
 
 ## Checklist
 - [x] Predict the color of each heading and paragraph
