@@ -7,14 +7,21 @@
 </head>
 <body>
 
-  <!-- TODO: Replace ALL <div> elements below with the correct semantic HTML5 elements.
-       Also add <time datetime="..."> around dates. -->
+  <!--
+    TODO: the page is built from <div> blocks that say nothing about what they are.
+    Replace every <div> with a tag that names its role (the classes can stay or go):
+    - the site header with the title and the menu;
+    - the menu itself;
+    - the main content of the page, there is only one;
+    - each blog post, which makes sense on its own;
+    - the note about the author, related to the page but not part of the main content;
+    - the site footer.
+    Mark each post date so a machine can read it as 2024-03-15, while people still see the same text.
+  -->
 
-  <!-- TODO: Replace with <header> -->
   <div class="site-header">
     <h1>Tech Blog</h1>
 
-    <!-- TODO: Replace with <nav> -->
     <div class="navigation">
       <ul>
         <li><a href="/">Home</a></li>
@@ -24,22 +31,17 @@
     </div>
   </div>
 
-  <!-- TODO: Replace with <main> -->
   <div class="main-content">
 
-    <!-- TODO: Replace with <article> -->
     <div class="blog-post">
       <h2>Getting Started with HTML5</h2>
-      <!-- TODO: Wrap date in <time datetime="2024-03-15"> -->
       <p class="date">March 15, 2024</p>
       <p>HTML5 introduced many new semantic elements that help developers create more meaningful and accessible web pages. In this post, we explore the most important ones.</p>
       <p>Semantic elements like header, nav, main, and footer give structure and meaning to your document beyond simple presentation.</p>
     </div>
 
-    <!-- TODO: Replace with <article> -->
     <div class="blog-post">
       <h2>CSS Grid vs Flexbox</h2>
-      <!-- TODO: Wrap date in <time datetime="2024-03-10"> -->
       <p class="date">March 10, 2024</p>
       <p>Both CSS Grid and Flexbox are powerful layout tools, but they excel at different things. Grid is best for two-dimensional layouts, while Flexbox shines in one dimension.</p>
       <p>Understanding when to use each technology is key to writing clean, maintainable CSS.</p>
@@ -47,13 +49,11 @@
 
   </div>
 
-  <!-- TODO: Replace with <aside> -->
   <div class="sidebar">
     <h2>About the Author</h2>
     <p>Anna is a front-end developer passionate about web standards and accessibility.</p>
   </div>
 
-  <!-- TODO: Replace with <footer> -->
   <div class="site-footer">
     <p>&copy; 2024 Tech Blog. All rights reserved.</p>
   </div>
