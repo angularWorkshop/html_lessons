@@ -1,12 +1,14 @@
 # Exercise: Gradient Cards
 
 ## Goal
-Create four visually distinct cards using CSS gradients, HSL colors, and currentColor.
+Four cards share one layout. Give each its own background in `styles.css`: a linear gradient, a radial gradient, a gradient over a photo and a "glass" card. All colors in HSL.
 
-## Checklist
-- [ ] Card 1: `linear-gradient` from top-left (two HSL colors)
-- [ ] Card 2: `radial-gradient` (circle at center, HSL colors)
-- [ ] Card 3: Gradient layered over a placeholder background image
-- [ ] Card 4: Semi-transparent `hsla` background with backdrop effect
-- [ ] All colors use HSL/HSLA notation
-- [ ] `currentColor` used for card borders
+## Instructions
+1. `.card`: `border: 2px solid currentColor`.
+2. `.card--linear`: HSL text, `linear-gradient(135deg, …)` of two HSL colors.
+3. `.card--radial`: HSL text, `radial-gradient(circle …)` of two HSL colors.
+4. `.card--overlay`: white text; `linear-gradient(to bottom, …)` of two semi-transparent HSL colors over `url("https://picsum.photos/600/400") center/cover`.
+5. `.card--glass`: HSL text, background `hsla(0, 0%, 100%, 0.25)`, `backdrop-filter: blur(10px)`, border `1px solid hsla(0, 0%, 100%, 0.3)`.
+
+## Validation
+Everything runs in StackBlitz: the page is in the preview, and the checks rerun every time you save a file.

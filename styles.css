@@ -7,12 +7,20 @@ h1 { text-align: center; margin-bottom: 2rem; color: hsl(220, 30%, 20%); }
 .card h2 { margin-bottom: 0.5rem; }
 .card p { line-height: 1.5; }
 
-/* TODO 1: .card — add border: 2px solid currentColor */
 
-/* TODO 2: .card--linear — color hsl(260,80%,95%), background linear-gradient(135deg, hsl(260,60%,50%), hsl(200,70%,50%)) */
+/* TODO 1: every card gets a 2px solid border that always has
+   the same color as the card's text (without repeating that color) */
 
-/* TODO 3: .card--radial — color hsl(340,80%,95%), background radial-gradient(circle at center, hsl(340,70%,55%), hsl(20,80%,50%)) */
+/* TODO 2: .card--linear — light violet text in HSL;
+   background: a diagonal gradient (135 degrees) from violet to blue, both colors in HSL */
 
-/* TODO 4: .card--overlay — color white, background: linear-gradient(to bottom, hsla(220,60%,20%,0.7), hsla(220,60%,40%,0.7)), url("https://picsum.photos/600/400") center/cover */
+/* TODO 3: .card--radial — light pink text in HSL;
+   background: a circular gradient from the center, from pink to orange, colors in HSL */
 
-/* TODO 5: .card--glass — color hsl(220,30%,20%), background hsla(0,0%,100%,0.25), backdrop-filter blur(10px), border 1px solid hsla(0,0%,100%,0.3) */
+/* TODO 4: .card--overlay — white text;
+   background: two layers. On top, a top-to-bottom gradient of two
+   semi-transparent dark blue colors (HSL with transparency);
+   under it, the photo https://picsum.photos/600/400 centered and covering the card */
+
+/* TODO 5: .card--glass — dark text in HSL; background: white at 25% opacity;
+   blur what is behind the card by 10px; a 1px solid border of white at 30% opacity */
