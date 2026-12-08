@@ -1,25 +1,19 @@
 # Exercise: Responsive Dashboard
 
 ## Goal
-Build a complete responsive dashboard combining all CSS skills learned: layout, theming, animations, BEM, and accessibility.
-
-## Instructions
-1. Open `index.html` — a dashboard shell with sidebar, header, KPI cards, and a data table
-2. Open `styles.css` — TODO comments for each section
-3. Implement all CSS features from the course
+Finish the dashboard in `styles.css`: theme variables with a dark mode, the flex and grid layout, two breakpoints, the striped table, the skeleton animation and the skip link. The look of each part is ready; `index.html` stays as it is.
 
 ## Checklist
-- [ ] Sidebar: flex-column layout
-- [ ] Header: flex layout with search and user area
-- [ ] KPI cards: grid with `auto-fill`
-- [ ] Data table: zebra striping with `:nth-child(even)`
-- [ ] CSS custom properties for theming
-- [ ] Dark mode toggle with `[data-theme="dark"]`
-- [ ] Skeleton loading animation with `@keyframes`
-- [ ] BEM naming throughout
-- [ ] 3 breakpoints (mobile, tablet, desktop)
-- [ ] Skip-link for accessibility
-- [ ] `prefers-reduced-motion` support
+- [ ] `:root` declares `--color-bg`, `--color-surface`, `--color-text`, `--color-muted`, `--color-primary`, `--color-border`, `--color-sidebar-bg`, `--color-sidebar-text`
+- [ ] `body:has(.theme-toggle__input:checked)` overrides at least four of them with dark values
+- [ ] `@media (prefers-color-scheme: dark)` gives `:root` dark `--color-bg` and `--color-text`
+- [ ] `.dashboard`: flex row, `min-height: 100vh`; `.sidebar`: flex column with a width; `.dashboard__main`: `flex: 1`, flex column
+- [ ] `.header`: flex row, `justify-content: space-between`, `align-items: center`
+- [ ] `.kpi-grid`: grid, `repeat(auto-fill, minmax(…))`, a gap
+- [ ] `@media (max-width: 768px)`: `.sidebar` hidden, `.kpi-grid` two columns
+- [ ] `@media (max-width: 480px)`: `.header` column, `.header__input` `width: 100%`, `.kpi-grid` one column
+- [ ] `.table-wrapper` `overflow-x: auto`; `.data-table` `width: 100%`, `border-collapse: collapse`; even body rows use `var(--color-surface)`
+- [ ] `@keyframes shimmer` moves `background-position`; `.skeleton` runs it `infinite`; `prefers-reduced-motion: reduce` sets its `animation: none`
+- [ ] `.skip-link` is `position: absolute` above the window (negative `top`) and `.skip-link:focus` brings it back (`top: 0`)
 
-## Validation
-Dashboard should be fully responsive, themed, and accessible.
+Everything runs in StackBlitz: the page is in the preview, and the checks rerun every time you save a file.
