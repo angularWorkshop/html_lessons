@@ -1,17 +1,19 @@
 # Exercise: Restaurant Menu
 
 ## Goal
-Structure a restaurant menu using ordered, unordered, and description lists.
+Turn the plain text menu, recipe and allergen guide into HTML lists.
 
 ## Instructions
-1. Open `index.html`
-2. Convert the plain text menu into proper HTML lists
-3. Follow the TODO comments
+1. Open `index.html` and read the TODO comments. Do not change the words.
+2. Right after "Our Menu": a `<ul>` of three categories, each `<li>` holds the category name and a nested `<ul>` of dishes.
+3. Right after the recipe heading: an `<ol>` with the six steps.
+4. Right after "Allergen Guide": a `<dl>` where each `<dt>` (the mark and name, without the colon) is followed by its `<dd>` description.
 
 ## Checklist
-- [ ] `<ul>` for menu categories with nested `<ul>` for dishes
-- [ ] `<ol>` for a numbered recipe
-- [ ] `<dl>` with `<dt>`/`<dd>` for allergen legend
+- [ ] `<ul>` with nested `<ul>` in every category
+- [ ] `<ol>` with six steps
+- [ ] `<dl>` with four `<dt>` + `<dd>` pairs
+- [ ] No loose text left in `<body>`
 
 ## Validation
-The menu should show bullet points, the recipe should be numbered, and allergens should display as a definition list.
+Everything runs in StackBlitz: the page is in the preview, and the checks rerun every time you save a file.
