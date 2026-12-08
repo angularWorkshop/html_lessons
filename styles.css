@@ -1,45 +1,115 @@
 /* === Basic CSS Selectors Exercise === */
 
-/* TODO 1: Universal selector — reset margin and padding to 0, set box-sizing to border-box */
+/*
+  Every rule below already has its declarations, but its selector is a
+  placeholder (.todo-1, .todo-2, ...) that matches nothing on the page.
+  Replace each placeholder with a selector that picks the elements
+  described in the comment above it. Do not touch the declarations.
+*/
 
+/* TODO 1: every element on the page */
+.todo-1 {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-/* TODO 2: Tag selector — style <body>: font-family system-ui, line-height 1.6, color #333 */
+/* TODO 2: the page body */
+.todo-2 {
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  color: #333;
+}
 
+/* TODO 3: headings of the first, second and third level, in one rule */
+.todo-3 {
+  font-family: Georgia, serif;
+  color: #1a1a2e;
+}
 
-/* TODO 3: Grouping selector — style h1, h2, h3 together: font-family Georgia, serif; color #1a1a2e */
+/* TODO 4: the main heading of the page */
+.todo-4 {
+  font-size: 2.5rem;
+  text-align: center;
+}
 
+/* TODO 5: section headings (second level) */
+.todo-5 {
+  font-size: 1.8rem;
+  border-bottom: 2px solid #e0e0e0;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
 
-/* TODO 4: Tag selector — style <h1>: font-size 2.5rem, text-align center */
+/* TODO 6: all paragraphs */
+.todo-6 {
+  max-width: 65ch;
+  margin-bottom: 1rem;
+}
 
+/* TODO 7: the paragraph marked with the class highlight */
+.todo-7 {
+  background-color: #fff3cd;
+  padding: 1rem;
+  border-left: 4px solid #ffc107;
+}
 
-/* TODO 5: Tag selector — style <h2>: font-size 1.8rem, border-bottom 2px solid #e0e0e0, padding-bottom 0.5rem */
+/* TODO 8: the team member cards (class card) */
+.todo-8 {
+  padding: 1.5rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
 
+/* TODO 9: the page header */
+.todo-9 {
+  background-color: #1a1a2e;
+  color: white;
+  padding: 1rem 2rem;
+}
 
-/* TODO 6: Tag selector — style <p>: max-width 65ch, margin-bottom 1rem */
+/* TODO 10: links inside the navigation, and only them */
+.todo-10 {
+  color: white;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+}
 
+/* TODO 11: bulleted lists */
+.todo-11 {
+  padding-left: 2rem;
+}
 
-/* TODO 7: Class selector — style .highlight: background-color #fff3cd, padding 1rem, border-left 4px solid #ffc107 */
+/* TODO 12: list items */
+.todo-12 {
+  margin-bottom: 0.5rem;
+}
 
+/* TODO 13: all links */
+.todo-13 {
+  color: #0066cc;
+}
 
-/* TODO 8: Class selector — style .card: padding 1.5rem, border 1px solid #ddd, border-radius 8px, margin-bottom 1rem */
+/* TODO 14: the page footer */
+.todo-14 {
+  background-color: #1a1a2e;
+  color: white;
+  padding: 1.5rem;
+  text-align: center;
+  margin-top: 3rem;
+}
 
+/* TODO 15: links inside the footer, and only them */
+.todo-15 {
+  color: #aaccff;
+}
 
-/* TODO 9: Tag selector — style <header>: background-color #1a1a2e, color white, padding 1rem 2rem */
+/* Spacing for the main content: already done */
+main {
+  padding: 2rem;
+}
 
-
-/* TODO 10: Descendant selector — style nav a: color white, text-decoration none, padding 0.5rem 1rem */
-
-
-/* TODO 11: Tag selector — style <ul>: padding-left 2rem */
-
-
-/* TODO 12: Tag selector — style <li>: margin-bottom 0.5rem */
-
-
-/* TODO 13: Tag selector — style <a>: color #0066cc */
-
-
-/* TODO 14: Tag selector — style <footer>: background-color #1a1a2e, color white, padding 1.5rem, text-align center, margin-top 3rem */
-
-
-/* TODO 15: Descendant selector — style footer a: color #aaccff */
+section {
+  margin-bottom: 2rem;
+}
