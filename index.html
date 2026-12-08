@@ -8,28 +8,24 @@
 <body>
   <h1>Create an Account</h1>
 
-  <!-- TODO 1: Add action="/register" and method="post" to the form -->
+  <!-- TODO 1: the form sends its data to the /register address and hides it from the address bar. -->
   <form>
 
-    <!-- TODO 2: Add <legend>Personal Information</legend> inside the fieldset -->
+    <!-- TODO 2: the group of fields gets a visible caption "Personal Information" at the top. -->
     <fieldset>
 
-      <!-- TODO 3: Add a label + text input for "Full Name"
-           Use: <label for="full-name">Full Name</label>
-                <input type="text" id="full-name" name="full_name"> -->
-
-      <!-- TODO 4: Add a label + email input for "Email Address"
-           Use type="email", id="email", name="email" -->
-
-      <!-- TODO 5: Add a label + password input for "Password"
-           Use type="password", id="password", name="password" -->
-
-      <!-- TODO 6: Add a label + date input for "Date of Birth"
-           Use type="date", id="birthday", name="birthday" -->
+      <!--
+        TODO 3: four fields, each with a caption the user can click to focus the field:
+        - Full Name: plain text;
+        - Email Address: the browser checks there is an @ in it;
+        - Password: typed characters are hidden;
+        - Date of Birth: the browser shows a date picker.
+        Every field needs a name for the server and an id for its caption.
+      -->
 
     </fieldset>
 
-    <!-- TODO 7: Add a submit button: <button type="submit">Create Account</button> -->
+    <!-- TODO 4: a button "Create Account" that sends the form. -->
 
   </form>
 </body>
