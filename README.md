@@ -1,19 +1,15 @@
 # Exercise: Cascade & Specificity Conflicts
 
 ## Goal
-Understand how the CSS cascade resolves conflicting rules by analyzing specificity, source order, and inheritance.
+`styles.css` has ten conflicts: one element, several competing `color` rules. For each one, find out which color really wins and why.
 
 ## Instructions
-1. Open `index.html` — it contains elements targeted by multiple conflicting CSS rules
-2. Open `styles.css` — it has 10 conflicting rules with comments asking "which color wins?"
-3. For each conflict, predict the winning rule, then add a comment explaining why
-
-## Checklist
-- [ ] Predict the color of each heading and paragraph
-- [ ] Add specificity calculations as comments (e.g., `/* 0-1-1 */`)
-- [ ] Resolve conflicts by understanding specificity > source order
-- [ ] Identify which rules are overridden and why
-- [ ] Understand `!important` usage and its place in the cascade
+1. Don't change the rules or `index.html`.
+2. Under every conflict, replace the `?` in its `ANSWER N: ?` line with the winning color and the reason it won:
+   - the specificity of the winning selector as `a-b-c` (ids-classes-tags), for example `ANSWER 0: purple 0-1-1`;
+   - `inline` when an inline `style` attribute wins;
+   - `important` when a declaration with `!important` wins.
+3. The checks compare every answer with the real computed color of the element and with the specificity of the rule that gave it.
 
 ## Validation
-Open in browser and use DevTools to verify your predictions match actual computed styles.
+Everything runs in StackBlitz: the page is in the preview, and the checks rerun every time you save a file.
