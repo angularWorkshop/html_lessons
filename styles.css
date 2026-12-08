@@ -6,19 +6,19 @@ h1 { margin-bottom: 2rem; }
 h2 { margin-bottom: 1rem; }
 section { margin-bottom: 3rem; }
 
-/* TODO 1: .custom-list — list-style none */
-/* TODO 2: .custom-list li — padding-left 1.5rem, position relative, margin-bottom 0.5rem */
-/* TODO 3: .custom-list li::before — content "▸", position absolute, left 0, color #0066cc, font-weight bold */
+/* TODO 1: the list shows a small blue triangle before every item instead of the round bullet.
+   The triangle is not in the HTML: draw it with CSS and place it at the left edge of the item. */
+.custom-list li { padding-left: 1.5rem; margin-bottom: 0.5rem; }
 
-/* TODO 4: .zebra-table — width 100%, border-collapse collapse */
-/* TODO 5: .zebra-table th, td — padding 0.75rem 1rem, text-align left, border-bottom 1px solid #e0e0e0 */
-/* TODO 6: .zebra-table tbody tr:nth-child(even) — background #f8f9fa */
-/* TODO 7: .zebra-table tbody tr:hover — background #e8f0fe */
+/* TODO 2: every second row of the table body has a light gray background (stripes),
+   and the row under the mouse is highlighted with its own color. */
+.zebra-table { width: 100%; border-collapse: collapse; }
+.zebra-table th, .zebra-table td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid #e0e0e0; }
 
-/* TODO 8: input — width 100%, padding 0.75rem, border 2px solid #ddd, border-radius 8px, margin-bottom 1rem, font-size 1rem */
-/* TODO 9: input::placeholder — color #aaa, font-style italic */
-/* TODO 10: input:focus-visible — outline 2px solid #0066cc, outline-offset 2px */
+/* TODO 3: the hint text inside empty fields is light gray and italic;
+   a field reached with the Tab key shows a clear outline. */
+input { width: 100%; padding: 0.75rem; border: 2px solid #ddd; border-radius: 8px; margin-bottom: 1rem; font-size: 1rem; }
 
-/* TODO 11: ::selection — background #0066cc, color white */
+/* TODO 4: text you select with the mouse anywhere on the page is white on blue. */
 
 button { padding: 0.75rem 2rem; background: #0066cc; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 1rem; }
