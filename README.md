@@ -1,21 +1,14 @@
 # Exercise: Advanced CSS Selectors
 
 ## Goal
-Practice combinator selectors, attribute selectors, and child selectors to target specific elements precisely.
+The base styles are done. The advanced rules in `styles.css` already hold their declarations, but each selector is a placeholder (`.todo-1`, `.todo-2`, ...). Replace the placeholders with combinators, attribute selectors and pseudo-classes.
 
 ## Instructions
-1. Open `index.html` — the page has various elements including links, form fields, and nested lists
-2. Open `styles.css` — basic styles are done; advanced selectors have TODO comments
-3. Complete each TODO using the specified advanced selector
-
-## Checklist
-- [ ] `h2 + p` adjacent sibling selector styles first paragraph after each h2
-- [ ] `[href^="http"]` attribute selector styles external links differently
-- [ ] `[required]` attribute selector highlights required form fields
-- [ ] `nav > ul` child selector targets only direct ul children of nav
-- [ ] `[href$=".pdf"]` attribute selector adds a PDF icon indicator
-- [ ] `:first-child` and `:last-child` pseudo-classes used
-- [ ] `section:nth-child(even)` alternates section backgrounds
+1. `h2 + p` style: the paragraph right after each `h2`.
+2. Attribute selectors: links whose `href` starts with `http`, links whose `href` ends with `.pdf` (plus the `::after` rule), fields with `required`.
+3. Child combinator: the `ul` directly inside `nav`, not the one in `#resources`.
+4. Pseudo-classes: every even `section`, the first and the last `li` of every list.
+5. Do not change the declarations.
 
 ## Validation
-Open `index.html` in a browser. External links, required fields, and PDF links should be visually distinct.
+Everything runs in StackBlitz: the page is in the preview, and the checks rerun every time you save a file.

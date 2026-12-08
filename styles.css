@@ -54,25 +54,69 @@ button {
 
 /* === ADVANCED SELECTORS — Complete the TODOs below === */
 
-/* TODO 1: Adjacent sibling selector h2 + p — set font-size 1.1rem, color #555, font-style italic */
+/*
+  Every rule below already has its declarations, but its selector is a
+  placeholder (.todo-1, .todo-2, ...) that matches nothing on the page.
+  Replace each placeholder with a selector that picks exactly the elements
+  described in the comment. Do not touch the declarations.
+  Each comment says which kind of selector to use.
+*/
 
+/* TODO 1: the paragraph that comes right after a second-level heading,
+   and only that one (a sibling combinator) */
+.todo-1 {
+  font-size: 1.1rem;
+  color: #555;
+  font-style: italic;
+}
 
-/* TODO 2: Attribute selector [href^="http"] — add padding-right 1rem, color #cc3300 */
+/* TODO 2: links whose address starts with "http" (an attribute selector) */
+.todo-2 {
+  padding-right: 1rem;
+  color: #cc3300;
+}
 
+/* TODO 3: links whose address ends with ".pdf" (an attribute selector).
+   The second rule adds the text " [PDF]" after such a link:
+   keep ::after and put the same selector in front of it. */
+.todo-3 {
+  color: #cc0000;
+  font-weight: bold;
+}
 
-/* TODO 3: Attribute selector [href$=".pdf"] — color #cc0000, font-weight bold */
+.todo-3::after {
+  content: " [PDF]";
+  font-size: 0.8em;
+}
 
+/* TODO 4: form fields that must be filled in (an attribute selector
+   by the attribute that makes a field mandatory) */
+.todo-4 {
+  border-color: #0066cc;
+  border-width: 2px;
+}
 
-/* TODO 4: Attribute selector [required] — border-color #0066cc, border-width 2px */
+/* TODO 5: the list that is a direct child of the navigation,
+   not the list in the Resources section (a child combinator) */
+.todo-5 {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  padding: 0;
+}
 
+/* TODO 6: every second section of the page: the 2nd, the 4th... (a pseudo-class) */
+.todo-6 {
+  background-color: #f5f5f5;
+  border-radius: 8px;
+}
 
-/* TODO 5: Child selector nav > ul — list-style none, display flex, gap 1rem, padding 0 */
+/* TODO 7: the first item of every list (a pseudo-class) */
+.todo-7 {
+  font-weight: bold;
+}
 
-
-/* TODO 6: Pseudo-class section:nth-child(even) — background-color #f5f5f5, border-radius 8px */
-
-
-/* TODO 7: Pseudo-class li:first-child — font-weight bold */
-
-
-/* TODO 8: Pseudo-class li:last-child — margin-bottom 0 */
+/* TODO 8: the last item of every list (a pseudo-class) */
+.todo-8 {
+  margin-bottom: 0;
+}
