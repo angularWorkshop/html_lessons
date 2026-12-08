@@ -6,26 +6,24 @@ h1 { margin-bottom: 2rem; }
 h2 { margin-bottom: 1rem; font-size: 1.25rem; }
 section { margin-bottom: 2rem; }
 
-/* TODO 1: .checkbox — display flex, align-items center, gap 0.75rem, cursor pointer, margin-bottom 0.75rem */
+/* Each label is one row: the control on the left, the text on the right. */
+.checkbox { display: flex; align-items: center; gap: 0.75rem; cursor: pointer; margin-bottom: 0.75rem; }
+.toggle { display: flex; align-items: center; gap: 0.75rem; cursor: pointer; }
 
-/* TODO 2: .checkbox__input — appearance none (also -webkit-appearance none), position absolute, opacity 0 */
+/* The browser still draws its own checkboxes and file field, and the empty spans
+   that should become the custom controls are invisible. */
 
-/* TODO 3: .checkbox__box — width 22px, height 22px, border 2px solid #ccc, border-radius 4px, position relative, flex-shrink 0, transition border-color 0.2s, background-color 0.2s */
+/* TODO 1: the browser no longer draws the three checkboxes (two in "Custom Checkboxes",
+   one in "Toggle Switch"), and they are not seen on the page. They stay in the page though:
+   a click on the label and the Tab key must still reach them. */
 
-/* TODO 4: .checkbox__input:checked + .checkbox__box — background #0066cc, border-color #0066cc */
+/* TODO 2: .checkbox__box is an empty square with a gray border and slightly rounded corners.
+   When the checkbox next to it is ticked, the square turns blue (fill and border)
+   and a white check mark appears inside it. The change is smooth. */
 
-/* TODO 5: .checkbox__input:checked + .checkbox__box::before — content "", position absolute, left 6px, top 2px, width 6px, height 12px, border solid white, border-width 0 2px 2px 0, transform rotate(45deg) */
+/* TODO 3: .toggle__slider is a gray track with rounded ends, wider than it is tall,
+   with a white round knob at its left end. When the toggle is on, the track turns blue
+   and the knob slides to the right end. Both changes are smooth. */
 
-/* TODO 6: .toggle — display flex, align-items center, gap 0.75rem, cursor pointer */
-
-/* TODO 7: .toggle__input — appearance none, position absolute, opacity 0 */
-
-/* TODO 8: .toggle__slider — width 48px, height 26px, background #ccc, border-radius 13px, position relative, transition background 0.3s */
-
-/* TODO 9: .toggle__slider::before — content "", position absolute, top 3px, left 3px, width 20px, height 20px, background white, border-radius 50%, transition transform 0.3s */
-
-/* TODO 10: .toggle__input:checked + .toggle__slider — background #0066cc */
-/* TODO 11: .toggle__input:checked + .toggle__slider::before — transform translateX(22px) */
-
-/* TODO 12: .file-upload__input — display none */
-/* TODO 13: .file-upload__label — display inline-block, padding 0.75rem 1.5rem, background #0066cc, color white, border-radius 8px, cursor pointer, font-size 1rem */
+/* TODO 4: the native file field is hidden the same way as the checkboxes,
+   and its label "Choose a file..." looks like a blue button with white text. */
