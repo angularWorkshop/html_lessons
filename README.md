@@ -1,19 +1,20 @@
-# Exercise: Schedule Table
+# Exercise: Class Schedule
 
 ## Goal
-Build a structured HTML table for a weekly class schedule using proper table semantics.
+Turn the plain text schedule into an accessible HTML table.
 
 ## Instructions
-1. Open `index.html`
-2. Convert the schedule data into a proper HTML table
-3. Use all the semantic table elements
+1. Open `index.html` and read the TODO comment.
+2. Build a `<table>` with a `<caption>`, a `<thead>` with day headers (`<th scope="col">`), a `<tbody>` with five rows that start with a time (`<th scope="row">`), and a `<tfoot>` with the total.
+3. Friday Art covers two rows (`rowspan="2"`), Lunch covers five columns (`colspan="5"`), the total covers six (`colspan="6"`).
+4. Remove the plain text.
 
 ## Checklist
-- [ ] `<table>` with `<caption>`
-- [ ] `<thead>`, `<tbody>`, `<tfoot>` sections
-- [ ] `<th scope="col">` for column headers, `<th scope="row">` for row headers
-- [ ] `colspan` for lunch break spanning all columns
-- [ ] `rowspan` for a class that runs two periods
+- [ ] `<caption>` with the schedule title
+- [ ] `<thead>`, `<tbody>`, `<tfoot>`
+- [ ] `scope="col"` and `scope="row"` headers
+- [ ] `rowspan` for Art, `colspan` for Lunch and the total
+- [ ] Every row covers six columns
 
 ## Validation
-The table should be readable and well-structured. Headers should be associated with data cells.
+Everything runs in StackBlitz: the page is in the preview, and the checks rerun every time you save a file.
