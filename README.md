@@ -1,18 +1,21 @@
-# Exercise: Photo Gallery
+# Exercise: Photo Gallery with Captions
 
 ## Goal
-Create a photo gallery with properly marked-up images using `<figure>`, `<figcaption>`, alt text, and performance attributes.
+Turn six bare photos with loose captions into an accessible gallery.
 
 ## Instructions
-1. Open `index.html`
-2. Six images are included as bare `<img>` tags
-3. Enhance each with proper attributes and wrap in `<figure>`
+1. Open `index.html` and read the TODO comment.
+2. Wrap each photo and its caption in `<figure>`, the caption goes in `<figcaption>`.
+3. Give every `<img>` its own descriptive `alt`.
+4. Add `width="800"` and `height="600"` to every `<img>`.
+5. Add `loading="lazy"` to photos 3 to 6, not to the first two.
 
 ## Checklist
-- [ ] Each image wrapped in `<figure>` + `<figcaption>`
-- [ ] Descriptive `alt` text on every `<img>`
-- [ ] `width` and `height` attributes to prevent layout shift
-- [ ] `loading="lazy"` on images below the fold (images 3-6)
+- [ ] Six `<figure>`, each with one `<img>` and one `<figcaption>`
+- [ ] Six different non-empty `alt` texts
+- [ ] `width` and `height` on every photo
+- [ ] `loading="lazy"` on photos 3–6 only
+- [ ] No loose text left in `<body>`
 
 ## Validation
-Images should display with captions. Check the HTML source — all attributes should be present.
+Everything runs in StackBlitz: the page is in the preview, and the checks rerun every time you save a file.
