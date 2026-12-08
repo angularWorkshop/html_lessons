@@ -3,10 +3,23 @@
 body { font-family: system-ui, sans-serif; padding: 2rem; background: #f5f5f5; }
 h1 { text-align: center; margin-bottom: 2rem; }
 
-/* TODO 1: .cards — display flex, flex-wrap wrap, gap 1.5rem, max-width 1000px, margin 0 auto */
+/* Colors, paddings and text styles are ready. Your job is the layout of the cards. */
 
-/* TODO 2: .card — flex 1 1 calc(33.333% - 1rem), background white, padding 1.5rem, border-radius 12px, box-shadow 0 2px 8px rgba(0,0,0,0.1) */
+/* TODO 1: the cards stand side by side in rows; whatever does not fit
+   moves to the next row. There is a gap between neighboring cards. */
+.cards {
+  max-width: 1000px;
+  margin: 0 auto;
+}
 
-/* TODO 3: .card h2 — margin-bottom 0.75rem, color #1a1a2e */
-
-/* TODO 4: .card p — color #666, line-height 1.5 */
+/* TODO 2: on a wide screen three cards fit in a row. Each card starts
+   from a width given in percent of the row (about a third, minus a bit
+   for the gaps) and grows to fill the space left in its row. */
+.card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.card h2 { margin-bottom: 0.75rem; color: #1a1a2e; }
+.card p { color: #666; line-height: 1.5; }
