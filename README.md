@@ -1,21 +1,15 @@
 # Exercise: Article Typography
 
 ## Goal
-Style a long-form article with proper typography: Google Fonts for headings, system font stack for body, rem-based sizes, proper line-height, text truncation, and a max-width container.
+The article page already has colors, spacing and borders. Add the typography in `styles.css`: fonts, sizes in `rem`, unitless line heights, line length and one-line truncation.
 
 ## Instructions
-1. Open `index.html` — an article with headings, paragraphs, blockquote, and a list
-2. Open `styles.css` — minimal CSS with TODO comments for typography rules
-3. Complete each TODO to create beautiful, readable typography
-
-## Checklist
-- [ ] Import a Google Font (Playfair Display) for headings
-- [ ] System font stack for body text
-- [ ] All font sizes in `rem` (no `px` for text)
-- [ ] `line-height: 1.6` for body, `1.2` for headings
-- [ ] Ellipsis truncation on `.truncate` element
-- [ ] `max-width` container for readable line lengths
-- [ ] Blockquote styled with left border and italic
+1. `body`: a system font stack ending with `sans-serif`, `line-height: 1.6`.
+2. `.container`: `max-width: 720px`.
+3. `h1, h2, h3`: `"Playfair Display", Georgia, serif`, `line-height: 1.2`.
+4. Sizes: `h1` 2.75rem, `h2` 2rem, `h3` 1.5rem, `.lead` 1.25rem with `line-height: 1.7`, `.meta`, `cite` and `article footer` 0.875rem. Every `font-size` in rem.
+5. `p`: `max-width: 65ch`. `blockquote` italic, `cite` not italic.
+6. `.truncate`: one line, overflow hidden, ellipsis.
 
 ## Validation
-Article should be readable with clear visual hierarchy. No px units for font sizes.
+Everything runs in StackBlitz: the page is in the preview, and the checks rerun every time you save a file.

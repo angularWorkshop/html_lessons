@@ -1,47 +1,96 @@
 /* === Article Typography Exercise === */
 
+/*
+  Colors, spacing and borders are already done.
+  Your part is the typography: fonts, sizes, line spacing and line length.
+  Font sizes go in rem, line spacing goes without units.
+*/
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-/* TODO 1: Style body — system font stack, line-height 1.6, color #333, background #fafafa */
+body {
+  color: #333;
+  background: #fafafa;
+  /* TODO 1: body text uses the system font of the device
+     (with a generic sans-serif at the end of the list)
+     and comfortable line spacing: 1.6 of the font size */
+}
+
+.container {
+  margin: 0 auto;
+  padding: 2rem;
+  /* TODO 2: the article column is never wider than 720 pixels */
+}
+
+/* TODO 3: all three heading levels use Playfair Display (already loaded
+   in index.html), then Georgia, then any serif font, with tight line
+   spacing: 1.2 of the font size */
 
 
-/* TODO 2: Style .container — max-width 720px, margin 0 auto, padding 2rem */
+h1 {
+  margin-bottom: 0.5rem;
+  /* TODO 4: the title is 2.75 times the root font size */
+}
 
+.meta {
+  color: #888;
+  margin-bottom: 2rem;
+  /* TODO 5: small print: 0.875 of the root font size */
+}
 
-/* TODO 3: Style h1, h2, h3 — font-family "Playfair Display", Georgia, serif; line-height 1.2 */
+.lead {
+  color: #555;
+  margin-bottom: 2rem;
+  /* TODO 6: the lead paragraph is 1.25 of the root font size,
+     with line spacing 1.7 */
+}
 
+h2 {
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  /* TODO 7: twice the root font size */
+}
 
-/* TODO 4: Style h1 — font-size 2.75rem, margin-bottom 0.5rem */
+h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  /* TODO 8: 1.5 of the root font size */
+}
 
+p {
+  margin-bottom: 1rem;
+  /* TODO 9: a paragraph line holds at most about 65 characters */
+}
 
-/* TODO 5: Style .meta — font-size 0.875rem, color #888, margin-bottom 2rem */
+blockquote {
+  border-left: 4px solid #ccc;
+  padding-left: 1.5rem;
+  margin: 2rem 0;
+  color: #555;
+  /* TODO 10: the quote is set in italics */
+}
 
+cite {
+  display: block;
+  margin-top: 0.5rem;
+  /* TODO 11: 0.875 of the root font size and NOT italic,
+     even though it sits inside the italic quote */
+}
 
-/* TODO 6: Style .lead — font-size 1.25rem, color #555, margin-bottom 2rem, line-height 1.7 */
+ul { padding-left: 2rem; margin-bottom: 1.5rem; }
 
+li { margin-bottom: 0.5rem; }
 
-/* TODO 7: Style h2 — font-size 2rem, margin-top 2.5rem, margin-bottom 1rem */
+.truncate {
+  max-width: 100%;
+  /* TODO 12: the text stays on one line, whatever does not fit is cut off
+     and the cut is marked with an ellipsis (…) */
+}
 
-
-/* TODO 8: Style h3 — font-size 1.5rem, margin-top 1.5rem, margin-bottom 0.75rem */
-
-
-/* TODO 9: Style p — margin-bottom 1rem, max-width 65ch */
-
-
-/* TODO 10: Style blockquote — border-left 4px solid #ccc, padding-left 1.5rem, margin 2rem 0, font-style italic, color #555 */
-
-
-/* TODO 11: Style cite — display block, margin-top 0.5rem, font-size 0.875rem, font-style normal */
-
-
-/* TODO 12: Style ul — padding-left 2rem, margin-bottom 1.5rem */
-
-
-/* TODO 13: Style li — margin-bottom 0.5rem */
-
-
-/* TODO 14: Style .truncate — white-space nowrap, overflow hidden, text-overflow ellipsis, max-width 100% */
-
-
-/* TODO 15: Style article footer — margin-top 3rem, padding-top 1rem, border-top 1px solid #ddd, font-size 0.875rem, color #888 */
+article footer {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid #ddd;
+  color: #888;
+  /* TODO 13: small print, like .meta */
+}
