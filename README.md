@@ -1,10 +1,12 @@
 # Exercise: CSS Custom Properties & Themes
 
 ## Goal
-Create a theme system using CSS custom properties with light/dark mode toggle.
+Move the page colors into CSS custom properties and switch them to a dark theme with the checkbox and with the system setting.
 
 ## Checklist
-- [ ] `:root` variables for colors, spacing
-- [ ] `[data-theme="dark"]` overrides
-- [ ] Checkbox toggle via `:checked` ~ selector
-- [ ] `prefers-color-scheme` media query
+- [ ] `:root` defines `--color-bg`, `--color-text`, `--color-primary`, `--color-surface`, `--color-border`
+- [ ] `body`, `.card`, `.card h2`, `.theme-toggle__label` take every color through `var(--…)`
+- [ ] `body:has(.theme-toggle__input:checked)` overrides the variables with dark values
+- [ ] `@media (prefers-color-scheme: dark)` gives `:root` dark values for at least `--color-bg` and `--color-text`
+
+Everything runs in StackBlitz: the page is in the preview, and the checks rerun every time you save a file.

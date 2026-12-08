@@ -1,27 +1,36 @@
 /* === CSS Themes Exercise === */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-/* TODO 1: :root — define custom properties:
-   --color-bg: #ffffff, --color-text: #333333, --color-primary: #0066cc,
-   --color-surface: #f5f5f5, --color-border: #e0e0e0, --spacing: 1.5rem */
+/* The light theme works, but every color is written by hand in each rule.
+   The "Dark Mode" checkbox does nothing yet. */
 
-/* TODO 2: [data-theme="dark"] or use :has() on body — override:
-   --color-bg: #1a1a2e, --color-text: #e0e0e0, --color-primary: #4da6ff,
-   --color-surface: #16213e, --color-border: #333 */
+/* TODO 1: keep the five colors of the page in variables on :root:
+   page background, text, accent (card titles), surface (cards, the toggle) and border.
+   Then use these variables in the rules below instead of the fixed colors. */
 
-/* TODO 3: body — use variables: background var(--color-bg), color var(--color-text), font-family system-ui, transition background-color 0.3s, color 0.3s */
+body {
+  background: #ffffff;
+  color: #333333;
+  font-family: system-ui, sans-serif;
+  transition: background-color 0.3s, color 0.3s;
+}
+.container { max-width: 800px; margin: 0 auto; padding: 1.5rem; }
+.card {
+  background: #f5f5f5; border: 1px solid #e0e0e0;
+  padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+.card h2 { color: #0066cc; margin-bottom: 0.5rem; }
 
-/* TODO 4: .container — max-width 800px, margin 0 auto, padding var(--spacing) */
+.theme-toggle { padding: 1rem; text-align: right; }
+.theme-toggle__input { display: none; }
+.theme-toggle__label {
+  cursor: pointer; padding: 0.5rem 1rem;
+  background: #f5f5f5; border: 1px solid #e0e0e0; border-radius: 6px;
+}
 
-/* TODO 5: .card — background var(--color-surface), border 1px solid var(--color-border), padding var(--spacing), border-radius 12px, margin-bottom var(--spacing), transition background-color 0.3s, border-color 0.3s */
+/* TODO 2: when the "Dark Mode" checkbox is ticked, the whole page switches to dark colors:
+   a dark background, light text, a lighter accent, dark cards with a dark border.
+   Change only the variables, not every rule. */
 
-/* TODO 6: .card h2 ��� color var(--color-primary), margin-bottom 0.5rem */
-
-/* TODO 7: .theme-toggle — padding 1rem, text-align right */
-/* TODO 8: .theme-toggle__input — display: none */
-/* TODO 9: .theme-toggle__label — cursor pointer, padding 0.5rem 1rem, background var(--color-surface), border 1px solid var(--color-border), border-radius 6px */
-
-/* TODO 10: Make the checkbox toggle work using :has() —
-   body:has(.theme-toggle__input:checked) { same as dark theme overrides } */
-
-/* TODO 11: @media (prefers-color-scheme: dark) — apply dark overrides to :root */
+/* TODO 3: if the operating system is set to dark mode, the page starts dark even without the checkbox. */
